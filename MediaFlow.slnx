@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="MediaFlow.API/MediaFlow.API.csproj" />
+  <Project Path="MediaFlow.WEB/MediaFlow.WEB.csproj" Id="a45ae669-c9df-4894-a126-b96584909096" />
 </Solution>
