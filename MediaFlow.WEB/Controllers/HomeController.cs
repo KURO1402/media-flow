@@ -1,32 +1,38 @@
-using MediaFlow.WEB.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
+using MediaFlow.WEB.Filters;
+using MediaFlow.WEB.Services;
 
 namespace MediaFlow.WEB.Controllers
 {
+    [SesionActiva]
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly IApiClient _apiClient;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(IApiClient apiClient)
         {
-            _logger = logger;
+            _apiClient = apiClient;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            try
+            {
+                ViewBag.CantidadProducciones = (await _apiClient.GetProduccionesAsync()).Count;
+                ViewBag.CantidadProyectos = (await _apiClient.GetProyectosAsync()).Count;
+                ViewBag.CantidadEscenas = (await _apiClient.GetEscenasAsync()).Count;
+            }
+            catch (ApiException)
+            {
+                // Si la API no responde, el dashboard igual se muestra, solo sin los contadores.
+                ViewBag.CantidadProducciones = 0;
+                ViewBag.CantidadProyectos = 0;
+                ViewBag.CantidadEscenas = 0;
+            }
+
             return View();
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        public IActionResult Error() => View();
     }
 }

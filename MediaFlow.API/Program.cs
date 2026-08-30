@@ -56,6 +56,7 @@ builder.Services.AddScoped<IEscenaService, EscenaService>();
 builder.Services.AddScoped<IAsignacionEquipoService, AsignacionEquipoService>();
 builder.Services.AddScoped<IEquipoService, EquipoService>();
 builder.Services.AddScoped<IMantenimientoService, MantenimientoService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 
 
 // 5. Configurar Autenticación con JWT Bearer

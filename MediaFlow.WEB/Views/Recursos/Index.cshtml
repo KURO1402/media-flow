@@ -1,0 +1,69 @@
+@model AsignacionEquipoCreateDto
+@{
+    ViewData["Title"] = "Recursos de la escena";
+    var escena = ViewBag.Escena as EscenaResponseDto;
+    var asignaciones = ViewBag.Asignaciones as List<AsignacionEquipoResponseDto> ?? new List<AsignacionEquipoResponseDto>();
+}
+
+<h2>Recursos — Escena @escena?.NumeroEscena</h2>
+<p class="text-muted">@escena?.ProyectoNombre · @escena?.LocacionNombre</p>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Asignar equipo disponible</h5>
+                <p class="text-muted small">
+                    Solo se muestran equipos con estado <strong>Disponible</strong> (administrados desde la app Windows).
+                </p>
+
+                <form asp-controller="Recursos" asp-action="Asignar" method="post">
+                    <input type="hidden" asp-for="EscenaId" />
+                    <div class="mb-3">
+                        <label class="form-label">Equipo</label>
+                        <select asp-for="EquipoId" asp-items="ViewBag.Equipos" class="form-select">
+                            <option value="">-- Selecciona un equipo --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Observaciones" class="form-label"></label>
+                        <textarea asp-for="Observaciones" class="form-control" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Asignar a esta escena</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <h5>Equipos ya asignados</h5>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Equipo</th><th>Asignado</th><th>Devuelto</th></tr></thead>
+            <tbody>
+                @foreach (var a in asignaciones)
+                {
+                    <tr>
+                        <td>@a.EquipoNombre</td>
+                        <td>@a.FechaAsignacion.ToShortDateString()</td>
+                        <td>
+                            @if (a.FechaDevolucion is null)
+                            {
+                                <span class="badge bg-warning text-dark">Pendiente de devolución</span>
+                            }
+                            else
+                            {
+                                @a.FechaDevolucion?.ToShortDateString()
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (!asignaciones.Any())
+                {
+                    <tr><td colspan="3" class="text-center text-muted">Sin equipos asignados todavía.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<a class="btn btn-outline-secondary mt-3" asp-controller="Escenas" asp-action="Details" asp-route-id="@escena?.Id">← Volver a la escena</a>
