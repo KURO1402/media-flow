@@ -9,4 +9,6 @@
   <Project Path="MediaFlow.Movil/MediaFlow.Movil.csproj" Id="ebc95d27-2d9a-4f45-b8a8-1b3864194426">
     <Deploy Solution="Debug|Any CPU" />
   </Project>
+  <Project Path="MediaFlow.API/MediaFlow.API.csproj" />
+  <Project Path="MediaFlow.WEB/MediaFlow.WEB.csproj" />
 </Solution>

@@ -1,0 +1,37 @@
+﻿@model RegistroUsuarioDto
+@{
+    ViewData["Title"] = "Nuevo usuario";
+}
+
+<h2>Nuevo usuario</h2>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<form asp-action="Create" method="post" class="row g-3 mt-2">
+    <div class="col-md-6">
+        <label asp-for="NombreCompleto" class="form-label"></label>
+        <input asp-for="NombreCompleto" class="form-control" />
+        <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Password" class="form-label">Contraseña</label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="RolId" class="form-label">Rol</label>
+        <select asp-for="RolId" asp-items="ViewBag.Roles" class="form-select">
+            <option value="">-- Selecciona un rol --</option>
+        </select>
+        <span asp-validation-for="RolId" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Crear usuario</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>

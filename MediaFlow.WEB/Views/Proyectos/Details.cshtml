@@ -1,0 +1,46 @@
+@model ProyectoResponseDto
+@{
+    ViewData["Title"] = "Detalle de proyecto";
+    var escenas = ViewBag.Escenas as List<EscenaResponseDto> ?? new List<EscenaResponseDto>();
+}
+
+<h2>@Model.Nombre</h2>
+
+<dl class="row mt-4">
+    <dt class="col-sm-3">Producción</dt>
+    <dd class="col-sm-9">@Model.ProduccionNombre</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9"><span class="badge bg-secondary">@Model.Estado</span></dd>
+
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">@(Model.Descripcion ?? "—")</dd>
+
+    <dt class="col-sm-3">Fechas</dt>
+    <dd class="col-sm-9">@Model.FechaInicio.ToShortDateString() — @(Model.FechaFin?.ToShortDateString() ?? "en curso")</dd>
+</dl>
+
+<a class="btn btn-outline-primary mb-4" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+<a class="btn btn-outline-secondary mb-4" asp-action="Index">Volver</a>
+
+<h5>Escenas de este proyecto</h5>
+<table class="table table-sm table-striped">
+    <thead><tr><th>#</th><th>Fecha</th><th>Locación</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var e in escenas)
+        {
+            <tr>
+                <td>@e.NumeroEscena</td>
+                <td>@e.FechaProgramada.ToShortDateString()</td>
+                <td>@e.LocacionNombre</td>
+                <td><span class="badge bg-light text-dark border">@e.Estado</span></td>
+                <td><a class="btn btn-sm btn-outline-secondary" asp-controller="Escenas" asp-action="Details" asp-route-id="@e.Id">Ver</a></td>
+            </tr>
+        }
+        @if (!escenas.Any())
+        {
+            <tr><td colspan="5" class="text-center text-muted">Este proyecto todavía no tiene escenas.</td></tr>
+        }
+    </tbody>
+</table>
+<a class="btn btn-sm btn-primary" asp-controller="Escenas" asp-action="Create">+ Agregar escena</a>

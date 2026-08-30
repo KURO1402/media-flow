@@ -1,0 +1,16 @@
+body {
+    background-color: #f4f6f8;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.table thead {
+    background-color: #eef1f4;
+}
+
+.footer {
+    background-color: #fff;
+}

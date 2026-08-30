@@ -1,0 +1,48 @@
+@model EscenaResponseDto
+@{
+    ViewData["Title"] = "Detalle de escena";
+    var asignaciones = ViewBag.Asignaciones as List<AsignacionEquipoResponseDto> ?? new List<AsignacionEquipoResponseDto>();
+}
+
+<h2>Escena @Model.NumeroEscena</h2>
+
+<dl class="row mt-4">
+    <dt class="col-sm-3">Proyecto</dt>
+    <dd class="col-sm-9">@Model.ProyectoNombre</dd>
+
+    <dt class="col-sm-3">Locación</dt>
+    <dd class="col-sm-9">@Model.LocacionNombre</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9"><span class="badge bg-secondary">@Model.Estado</span></dd>
+
+    <dt class="col-sm-3">Fecha programada</dt>
+    <dd class="col-sm-9">@Model.FechaProgramada.ToShortDateString()</dd>
+
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">@(Model.Descripcion ?? "—")</dd>
+</dl>
+
+<a class="btn btn-outline-primary mb-4" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+<a class="btn btn-outline-success mb-4" asp-controller="Recursos" asp-action="Index" asp-route-escenaId="@Model.Id">Asignar recursos</a>
+<a class="btn btn-outline-secondary mb-4" asp-action="Index">Volver</a>
+
+<h5>Equipos asignados</h5>
+<table class="table table-sm table-striped">
+    <thead><tr><th>Equipo</th><th>Asignado</th><th>Devuelto</th><th>Observaciones</th></tr></thead>
+    <tbody>
+        @foreach (var a in asignaciones)
+        {
+            <tr>
+                <td>@a.EquipoNombre</td>
+                <td>@a.FechaAsignacion.ToShortDateString()</td>
+                <td>@(a.FechaDevolucion?.ToShortDateString() ?? "Pendiente")</td>
+                <td>@(a.Observaciones ?? "—")</td>
+            </tr>
+        }
+        @if (!asignaciones.Any())
+        {
+            <tr><td colspan="4" class="text-center text-muted">Todavía no se han asignado equipos a esta escena.</td></tr>
+        }
+    </tbody>
+</table>

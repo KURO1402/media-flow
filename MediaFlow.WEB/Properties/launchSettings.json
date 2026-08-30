@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "MediaFlow.WEB": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:61480;http://localhost:61481"
+    }
+  }
+}
