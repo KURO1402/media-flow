@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MediaFlow.Movil.EscenasPage"
+             Title="Escenas"
+             BackgroundColor="#F4F4F8">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <ActivityIndicator x:Name="Cargando" IsRunning="True" Grid.Row="0" Color="#512BD4" Margin="0,20" />
+
+        <CollectionView x:Name="ListaEscenas" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnEscenaSeleccionada">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="12,4" Padding="16" CornerRadius="12" HasShadow="True" BorderColor="Transparent">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                <Label Text="{Binding NumeroEscena}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding ProyectoNombre}" FontSize="13" TextColor="Gray" />
+                                <Label Text="{Binding LocacionNombre}" FontSize="13" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Frame Grid.Column="1" Padding="8,4" CornerRadius="8" VerticalOptions="Center" BackgroundColor="#E8E4FB">
+                                <Label Text="{Binding Estado}" FontSize="11" TextColor="#512BD4" FontAttributes="Bold" />
+                            </Frame>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
