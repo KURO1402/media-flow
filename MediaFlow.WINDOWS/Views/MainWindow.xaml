@@ -1,0 +1,40 @@
+<Window x:Class="MediaFlow.WINDOWS.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:MediaFlow.WINDOWS.Views"
+        Title="MediaFlow — Área Técnica" Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Barra superior -->
+        <Border Grid.Row="0" Background="#212529" Padding="15,10">
+            <Grid>
+                <TextBlock Text="🎬 MediaFlow — Área Técnica" Foreground="White" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="TxtUsuario" Foreground="White" VerticalAlignment="Center" Margin="0,0,15,0" />
+                    <Button x:Name="BtnCerrarSesion" Content="Cerrar sesión" Click="BtnCerrarSesion_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Pestañas -->
+        <TabControl Grid.Row="1" Margin="10" x:Name="TabPrincipal" SelectionChanged="TabPrincipal_SelectionChanged">
+            <TabItem Header="Equipos" x:Name="TabEquipos">
+                <local:EquiposView x:Name="VistaEquipos" />
+            </TabItem>
+            <TabItem Header="Mantenimientos" x:Name="TabMantenimientos">
+                <local:MantenimientosView x:Name="VistaMantenimientos" />
+            </TabItem>
+            <TabItem Header="Devoluciones de Equipos" x:Name="TabAsignaciones">
+                <local:AsignacionesView x:Name="VistaAsignaciones" />
+            </TabItem>
+            <TabItem Header="Incidencias pendientes" x:Name="TabIncidencias">
+                <local:IncidenciasView x:Name="VistaIncidencias" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

@@ -6,6 +6,8 @@
         public int Tipo { get; set; }
         public int Gravedad { get; set; }
         public string Descripcion { get; set; } = string.Empty;
-        public int UsuarioReportaId { get; set; }
+
+        // Nota: no se envía UsuarioReportaId. La API lo toma del claim del JWT (ver README),
+        // así que mandarlo desde el cliente era código muerto que nunca se llenaba.
     }
 }

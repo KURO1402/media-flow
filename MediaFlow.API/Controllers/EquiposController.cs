@@ -7,7 +7,7 @@ namespace MediaFlow.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "Administrador,TecnicoAV")]
+    [Authorize] 
     public class EquiposController : ControllerBase
     {
         private readonly IEquipoService _equipoService;
@@ -17,7 +17,7 @@ namespace MediaFlow.API.Controllers
             _equipoService = equipoService;
         }
 
-        // GET: api/equipos  -> también lo puede leer Productor, para planificar recursos desde Web
+        // GET: api/equipos -> Lectura general para planificación
         [HttpGet]
         [Authorize(Roles = "Administrador,TecnicoAV,Productor")]
         public async Task<ActionResult<List<EquipoResponseDto>>> GetAll()
@@ -25,7 +25,7 @@ namespace MediaFlow.API.Controllers
             return Ok(await _equipoService.GetAllAsync());
         }
 
-        // GET: api/equipos/disponibles  -> el Productor la usa para asignar recursos a una escena
+        // GET: api/equipos/disponibles -> Asignación de recursos a escenas
         [HttpGet("disponibles")]
         [Authorize(Roles = "Administrador,TecnicoAV,Productor")]
         public async Task<ActionResult<List<EquipoResponseDto>>> GetDisponibles()
@@ -33,6 +33,7 @@ namespace MediaFlow.API.Controllers
             return Ok(await _equipoService.GetDisponiblesAsync());
         }
 
+        // GET: api/equipos/5
         [HttpGet("{id:int}")]
         [Authorize(Roles = "Administrador,TecnicoAV,Productor")]
         public async Task<ActionResult<EquipoResponseDto>> GetById(int id)
@@ -42,7 +43,9 @@ namespace MediaFlow.API.Controllers
             return Ok(equipo);
         }
 
+        // POST: api/equipos
         [HttpPost]
+        [Authorize(Roles = "Administrador,TecnicoAV")]
         public async Task<ActionResult<EquipoResponseDto>> Create([FromBody] EquipoCreateDto dto)
         {
             try
@@ -56,7 +59,9 @@ namespace MediaFlow.API.Controllers
             }
         }
 
+        // PUT: api/equipos/5
         [HttpPut("{id:int}")]
+        [Authorize(Roles = "Administrador,TecnicoAV")]
         public async Task<IActionResult> Update(int id, [FromBody] EquipoUpdateDto dto)
         {
             var actualizado = await _equipoService.UpdateAsync(id, dto);
@@ -64,6 +69,7 @@ namespace MediaFlow.API.Controllers
             return NoContent();
         }
 
+        // DELETE: api/equipos/5
         [HttpDelete("{id:int}")]
         [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int id)

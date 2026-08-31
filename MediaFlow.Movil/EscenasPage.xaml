@@ -5,11 +5,21 @@
              Title="Escenas"
              BackgroundColor="#F4F4F8">
 
-    <Grid RowDefinitions="Auto,*">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Salir" Clicked="OnCerrarSesionClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*">
 
         <ActivityIndicator x:Name="Cargando" IsRunning="True" Grid.Row="0" Color="#512BD4" Margin="0,20" />
 
-        <CollectionView x:Name="ListaEscenas" Grid.Row="1" SelectionMode="Single" SelectionChanged="OnEscenaSeleccionada">
+        <VerticalStackLayout Grid.Row="1" Padding="16,0">
+            <Label x:Name="MensajeLabel" TextColor="#C62828" IsVisible="False" HorizontalOptions="Center" />
+            <Button x:Name="ReintentarButton" Text="Reintentar" IsVisible="False" Clicked="OnReintentarClicked"
+                    BackgroundColor="#512BD4" TextColor="White" CornerRadius="10" Margin="0,8" />
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="ListaEscenas" Grid.Row="2" SelectionMode="Single" SelectionChanged="OnEscenaSeleccionada">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
             </CollectionView.ItemsLayout>

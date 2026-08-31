@@ -1,60 +1,25 @@
-﻿using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using MediaFlow.Movil.Models;
+﻿using MediaFlow.Movil.Models;
 
 namespace MediaFlow.Movil.Services
 {
-    public class GrabacionService
+    public class GrabacionService : BaseApiService
     {
-        private readonly HttpClient _httpClient;
-        private readonly AuthService _authService;
+        public GrabacionService(HttpClient httpClient, AuthService authService) : base(httpClient, authService) { }
 
-        public GrabacionService(AuthService authService)
+        public Task<ApiResponse<GrabacionDto>> IniciarAsync(int escenaId) =>
+            PostAsync<GrabacionDto>($"grabaciones/iniciar/{escenaId}", new { });
+
+        public Task<ApiResponse<bool>> FinalizarAsync(int grabacionId, string? observaciones) =>
+            PatchAsync($"grabaciones/{grabacionId}/finalizar", new { Observaciones = observaciones });
+
+        public async Task<ApiResponse<List<GrabacionDto>>> GetPorEscenaAsync(int escenaId)
         {
-            _authService = authService;
-            _httpClient = new HttpClient
-            {
-                BaseAddress = new Uri(ApiConfig.BaseUrl)
-            };
-        }
+            var resultado = await GetAsync<List<GrabacionDto>>($"grabaciones/por-escena/{escenaId}");
 
-        private async Task PrepararHeaderAsync()
-        {
-            var token = await _authService.GetTokenAsync();
-            _httpClient.DefaultRequestHeaders.Authorization =
-                new AuthenticationHeaderValue("Bearer", token);
-        }
+            if (resultado.Ok)
+                resultado.Data ??= new List<GrabacionDto>();
 
-        public async Task<(GrabacionDto? Resultado, string? Error)> IniciarAsync(int escenaId)
-        {
-            await PrepararHeaderAsync();
-            var response = await _httpClient.PostAsJsonAsync($"grabaciones/iniciar/{escenaId}", new { });
-
-            if (!response.IsSuccessStatusCode)
-            {
-                var errorBody = await response.Content.ReadAsStringAsync();
-                return (null, $"{(int)response.StatusCode}: {errorBody}");
-            }
-
-            var resultado = await response.Content.ReadFromJsonAsync<GrabacionDto>();
-            return (resultado, null);
-        }
-
-        public async Task<bool> FinalizarAsync(int grabacionId, string? observaciones)
-        {
-            await PrepararHeaderAsync();
-            var body = new { Observaciones = observaciones };
-            var response = await _httpClient.PatchAsync($"grabaciones/{grabacionId}/finalizar",
-                JsonContent.Create(body));
-
-            return response.IsSuccessStatusCode;
-        }
-
-        public async Task<List<GrabacionDto>> GetPorEscenaAsync(int escenaId)
-        {
-            await PrepararHeaderAsync();
-            var resultado = await _httpClient.GetFromJsonAsync<List<GrabacionDto>>($"grabaciones/por-escena/{escenaId}");
-            return resultado ?? new List<GrabacionDto>();
+            return resultado;
         }
     }
 }
